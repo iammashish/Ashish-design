@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Designs | YouTube Thumbnail Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            base: '#000000',
+            card: '#000000',
+            accent: '#8b5cf6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #000000;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    .rotated-16x9 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 56.25%;
+      height: 177.78%;
+      object-fit: cover;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      transition: transform 0.3s ease;
+    }
+    .featured-card:hover .rotated-16x9 {
+      transform: translate(-50%, -50%) rotate(-90deg) scale(1.03);
+    }
+    .protected-media {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .protected-media img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .watermark-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .watermark-overlay span {
+      transform: rotate(-22deg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.22);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .screenshot-blur {
+      filter: blur(18px);
+      transition: filter 0.15s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-600/40 selection:text-white min-h-screen flex flex-col">
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#000000]/95 backdrop-blur-md border-b border-[#1f1f1f]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-bold text-lg tracking-tight text-white">
+        Ashish <span class="text-violet-400">Designs</span>
+      </a>
+      <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-zinc-400">
+        <a href="#work" class="hover:text-white transition-colors">Work</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 2. HERO SECTION -->
+    <section class="py-20 sm:py-28 px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-violet-400 mb-4">
+          Portfolio
+        </p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.1]">
+          Ashish Kumar
+        </h1>
+        <p class="font-display font-semibold text-xl sm:text-2xl text-zinc-300 mt-2">
+          YouTube Thumbnail Designer
+        </p>
+        <p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
+          Clean, high-contrast YouTube thumbnails designed to grab attention and earn more clicks.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#work" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
+            View Work
+          </a>
+          <a href="#contact" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#000000] hover:bg-[#111111] border border-[#222222] text-zinc-200 font-semibold text-sm transition-colors">
+            Contact via Email
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORK / GALLERY SECTION -->
+    <section id="work" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">My Thumbnails</h2>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
+               data-slot="1"
+               data-title="Pro Tips to Avoid Manipulation!"
+               data-src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
+               data-rotated="true">
+            <img src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
+                 alt="Pro Tips to Avoid Manipulation!"
+                 draggable="false"
+                 class="rotated-16x9" />
+            <div class="watermark-overlay">
+              <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
+      <div class="max-w-xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Contact Me</h2>
+          <p class="text-sm text-zinc-400 mt-2">
+            Need a thumbnail? Send me your idea directly via email.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#000000] border border-[#222222]">
+            <span id="email-display" class="text-sm text-zinc-200 font-medium">ashishkur988@gmail.com</span>
+            <button type="button" id="copy-email-btn"
+              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-violet-600 text-xs font-semibold text-white transition-colors">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <form id="contact-form" class="bg-[#000000] border border-[#222222] rounded-2xl p-6 sm:p-8 space-y-4">
+          <div>
+            <label for="clientName" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Name</label>
+            <input type="text" id="clientName" required placeholder="Enter your name"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
+          </div>
+          <div>
+            <label for="clientEmail" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Email</label>
+            <input type="email" id="clientEmail" required placeholder="you@example.com"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
+          </div>
+          <div>
+            <label for="projectMessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Message / Project Details</label>
+            <textarea id="projectMessage" rows="4" required placeholder="Share your video topic, thumbnail idea, or any reference link..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors resize-none"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
+            Send Email
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#1f1f1f] py-8 px-5 text-center bg-[#000000]">
+    <p class="text-xs text-zinc-500">&copy; 2026 Ashish Designs</p>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#000000] border border-[#222222] text-white text-xs font-semibold shadow-xl">
+    Copied!
+  </div>
+
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#000000] flex items-center justify-center p-4 sm:p-8">
+    <button type="button" id="lightbox-close" aria-label="Close preview"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-[#222222] text-white flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="w-full max-w-5xl">
+      <div class="protected-media relative aspect-video w-full rounded-2xl overflow-hidden bg-[#000000] border border-[#222222] shadow-2xl">
+        <img id="lightbox-img" src="" alt="Thumbnail Preview" draggable="false" class="w-full h-full object-cover" />
+        <div class="watermark-overlay">
+          <span class="text-xl sm:text-3xl">ASHISH DESIGNS</span>
+        </div>
+      </div>
+      <div class="mt-4 px-1">
+        <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-white"></h3>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGNER_EMAIL = 'ashishkur988@gmail.com';
+    document.getElementById('email-display').textContent = DESIGNER_EMAIL;
+
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-show');
+      }, 2200);
+    }
+
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = DESIGNER_EMAIL;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied!');
+      } catch (err) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(temp);
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(src, title, isRotated) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxImg.className = isRotated ? 'rotated-16x9' : 'w-full h-full object-cover';
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.featured-card').forEach(card => {
+      card.addEventListener('click', () => {
+        openLightbox(card.dataset.src, card.dataset.title, card.dataset.rotated === 'true');
+      });
+    });
+
+    [document.getElementById('gallery-grid'), lightbox].forEach(el => {
+      if (!el) return;
+      el.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        showToast('Image downloading is disabled');
+      });
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'PrintScreen') {
+        document.getElementById('gallery-grid').classList.add('screenshot-blur');
+        lightboxImg.classList.add('screenshot-blur');
+        showToast('Screenshots are discouraged');
+        setTimeout(() => {
+          document.getElementById('gallery-grid').classList.remove('screenshot-blur');
+          lightboxImg.classList.remove('screenshot-blur');
+        }, 1200);
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const message = document.getElementById('projectMessage').value.trim();
+      const subject = `Thumbnail Inquiry from ${name}`;
+      const body = `Hi Ashish,\n\nName: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`;
+      window.location.href = `mailto:${DESIGNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast('Opening your email app...');
+    });
+  </script>
+</body>
+</html>
