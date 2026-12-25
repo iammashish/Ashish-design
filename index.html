@@ -3,20 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashish Designs — Portfolio</title>
+  <title>Ashish Designs — Thumbnail Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
     }
     html, body {
-      background-color: #000000;
+      background-color: #080605;
       color: #ffffff;
       font-family: 'Inter', sans-serif;
       scroll-behavior: smooth;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 75% 45%, rgba(255, 115, 36, 0.78) 0%, rgba(210, 72, 16, 0.45) 32%, rgba(25, 12, 6, 0.92) 72%),
+        linear-gradient(135deg, #160c07 0%, #090706 100%);
+    }
+    .orange-btn {
+      background: #ff6b24;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .orange-btn:hover {
+      background: #ff7e3d;
+      transform: translateY(-1px);
     }
     /* Rotate sideways portrait image cleanly into upright 16:9 landscape */
     .rotated-16x9 {
@@ -48,32 +62,100 @@
     }
   </style>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col">
+<body class="bg-[#080605] text-white min-h-screen flex flex-col px-3 sm:px-6 py-4">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-black border-b border-[#1f1f1f]">
-    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="text-lg font-bold tracking-tight text-white">
-        Ashish <span class="text-zinc-400 font-medium">Designs</span>
+  <!-- HERO CARD (Matches Reference) -->
+  <div id="home" class="hero-glow max-w-6xl w-full mx-auto rounded-[28px] border border-white/10 p-5 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+
+    <!-- Top Navbar -->
+    <header class="flex items-center justify-between gap-4 mb-10 sm:mb-14">
+      <a href="#home" class="text-lg sm:text-xl font-bold tracking-tight text-white">
+        Ashish<span class="text-[#ff6b24]">.</span>
       </a>
-      <nav class="flex items-center gap-6 text-sm text-zinc-400">
-        <a href="#work" class="hover:text-white transition">Work</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+
+      <!-- Center Pill Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-black/45 backdrop-blur-md border border-white/10 rounded-full p-1.5 text-xs font-medium">
+        <a href="#home" class="px-4 py-1.5 rounded-full bg-white text-black font-semibold">Home</a>
+        <a href="#work" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Work</a>
+        <a href="#services" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Services</a>
+        <a href="#contact" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Contact</a>
       </nav>
+
+      <!-- Right CTA -->
+      <a href="#contact" class="orange-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wide">
+        Let's Talk
+        <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px]">↗</span>
+      </a>
+    </header>
+
+    <!-- Hero Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+      <!-- Left Big Typography -->
+      <div class="lg:col-span-8">
+        <p class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-300 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+          YouTube Thumbnail Designer
+        </p>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold leading-[0.98] tracking-tight uppercase mb-8">
+          We Design<br />
+          Viral<br />
+          <span class="text-white/95">Thumbnails</span>
+        </h1>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#contact" class="inline-flex items-center gap-3 bg-white text-black px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-zinc-200 transition">
+            Start a Project
+            <span class="w-6 h-6 rounded-full bg-[#ff6b24] text-white flex items-center justify-center">↗</span>
+          </a>
+          <a href="#work" class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white/20 transition">
+            Our Works
+            <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Floating Contact Card -->
+      <div class="lg:col-span-4">
+        <div class="bg-white/15 backdrop-blur-xl border border-white/25 rounded-2xl p-4 sm:p-5 text-white shadow-xl">
+          <p class="text-[11px] uppercase tracking-widest text-white/80 mb-1">Direct Order</p>
+          <p class="text-sm font-semibold break-all mb-4">ashishkur988@gmail.com</p>
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="w-full inline-flex items-center justify-between bg-[#ff6b24] hover:bg-[#ff7e3d] text-white text-xs font-bold uppercase tracking-wide px-4 py-2.5 rounded-full transition"
+          >
+            Copy Email
+            <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-[11px]">⧉</span>
+          </button>
+        </div>
+      </div>
+
     </div>
-  </header>
+  </div>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-12">
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-6xl w-full mx-auto flex-1">
 
-    <!-- Portfolio Section -->
-    <section id="work" class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">My Thumbnails</h2>
+    <!-- WORK / THUMBNAILS SECTION -->
+    <section id="work" class="py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+            Portfolio
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">
+            My <span class="text-[#ff6b24]">Thumbnails</span>
+          </h2>
+        </div>
+      </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Thumbnail 1 (Rotated -90deg upright) -->
         <div
-          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-xl border border-[#222222] bg-black cursor-pointer hover:border-zinc-600 transition"
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
           onclick="openLightbox('https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg', 'Pro Tips to Avoid Manipulation!', true)"
         >
           <img
@@ -89,7 +171,7 @@
 
         <!-- Thumbnail 2 (GitHub Direct Link) -->
         <div
-          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-xl border border-[#222222] bg-black cursor-pointer hover:border-zinc-600 transition"
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
           onclick="openLightbox('https://raw.githubusercontent.com/iammashish/Ashish-design/main/Kill%20your_20261225_123528_0000.png', 'Kill your LAZINESS today', false)"
         >
           <img
@@ -105,61 +187,87 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="border-t border-[#1f1f1f] pt-12">
-      <div class="max-w-xl">
-        <h2 class="text-2xl font-bold tracking-tight mb-2">Contact</h2>
-        <p class="text-zinc-400 text-sm mb-6">
-          Direct email:
-          <a id="emailDisplay" href="mailto:ashishkur988@gmail.com" class="text-white font-medium hover:underline">ashishkur988@gmail.com</a>
-          <button
-            type="button"
-            onclick="copyEmail()"
-            class="ml-3 px-3 py-1 text-xs rounded-md bg-black border border-[#333333] text-zinc-200 hover:border-zinc-500 hover:text-white transition"
-          >
-            Copy Email
-          </button>
-        </p>
+    <!-- SERVICES BENTO CARDS (Matches Reference Bottom Section) -->
+    <section id="services" class="py-10 sm:py-14 border-t border-white/10">
+      <div class="mb-8">
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+          What I Do
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">
+          How I Build <span class="text-[#ff6b24]">High-CTR</span> Designs
+        </h2>
+      </div>
 
-        <form id="contactForm" class="space-y-4">
-          <div>
-            <label for="name" class="block text-xs text-zinc-400 mb-1.5">Your Name</label>
-            <input
-              id="name"
-              type="text"
-              required
-              placeholder="Enter your name"
-              class="w-full px-4 py-2.5 rounded-lg bg-black border border-[#222222] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold leading-tight">Click-Worthy<br />Concepts</h3>
+            <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-xs">↗</span>
           </div>
+          <p class="text-xs text-zinc-600 mt-4">Strong visual hierarchy, bold typography, and instant curiosity for YouTube feeds.</p>
+        </div>
 
-          <div>
-            <label for="clientEmail" class="block text-xs text-zinc-400 mb-1.5">Your Email</label>
-            <input
-              id="clientEmail"
-              type="email"
-              required
-              placeholder="you@example.com"
-              class="w-full px-4 py-2.5 rounded-lg bg-black border border-[#222222] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+        <div class="bg-[#ff6b24] text-white rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold leading-tight">Custom<br />Editing</h3>
+            <span class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs">↗</span>
+          </div>
+          <p class="text-xs text-white/90 mt-4">Clean cutouts, lighting, color grading, and sharp contrast tailored to your channel.</p>
+        </div>
+
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold leading-tight">Fast<br />Delivery</h3>
+            <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-xs">↗</span>
+          </div>
+          <p class="text-xs text-zinc-600 mt-4">Direct email communication and quick revisions so you never miss an upload.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 border-t border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+            Contact
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight mb-4">
+            Start Your <span class="text-[#ff6b24]">Order</span>
+          </h2>
+          <p class="text-sm text-zinc-400 mb-6">
+            Send your video title, idea, or reference directly via email.
+          </p>
+          <div class="inline-flex items-center gap-3 bg-white/5 border border-white/15 rounded-full px-4 py-2">
+            <a href="mailto:ashishkur988@gmail.com" class="text-sm font-medium text-white hover:underline">ashishkur988@gmail.com</a>
+            <button type="button" onclick="copyEmail()" class="px-3 py-1 rounded-full bg-[#ff6b24] text-white text-xs font-semibold hover:bg-[#ff7e3d] transition">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <form id="contactForm" class="lg:col-span-7 bg-[#110d0b] border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs text-zinc-400 mb-1.5">Your Name</label>
+              <input id="name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+            </div>
+            <div>
+              <label for="clientEmail" class="block text-xs text-zinc-400 mb-1.5">Your Email</label>
+              <input id="clientEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+            </div>
           </div>
 
           <div>
             <label for="message" class="block text-xs text-zinc-400 mb-1.5">Project Details</label>
-            <textarea
-              id="message"
-              rows="4"
-              required
-              placeholder="Describe the thumbnail you need..."
-              class="w-full px-4 py-2.5 rounded-lg bg-black border border-[#222222] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 resize-none"
-            ></textarea>
+            <textarea id="message" rows="4" required placeholder="Describe the thumbnail you need..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24] resize-none"></textarea>
           </div>
 
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition"
-          >
+          <button type="submit" class="orange-btn inline-flex items-center gap-3 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wide">
             Send Email
+            <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center text-[10px]">↗</span>
           </button>
         </form>
       </div>
@@ -167,28 +275,18 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-[#1f1f1f] bg-black py-6 text-center text-xs text-zinc-500">
+  <!-- FOOTER -->
+  <footer class="max-w-6xl w-full mx-auto border-t border-white/10 py-6 text-center text-xs text-zinc-500">
     &copy; <span id="year"></span> Ashish Designs. All rights reserved.
   </footer>
 
-  <!-- Full-Screen Lightbox Modal -->
-  <div
-    id="lightbox"
-    class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4"
-    onclick="closeLightbox(event)"
-  >
-    <button
-      type="button"
-      onclick="forceCloseLightbox()"
-      aria-label="Close"
-      class="fixed top-5 right-5 w-10 h-10 rounded-full bg-black border border-[#333333] text-white flex items-center justify-center hover:border-zinc-500 transition text-lg"
-    >
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button type="button" onclick="forceCloseLightbox()" aria-label="Close" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-black border border-white/25 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
       &times;
     </button>
-
     <div class="w-full max-w-4xl" onclick="event.stopPropagation()">
-      <div class="protected-wrap relative aspect-video w-full overflow-hidden rounded-xl border border-[#222222] bg-black">
+      <div class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
         <img id="lightboxImg" src="" alt="" draggable="false" class="protect-target" />
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
           <span class="text-white text-base sm:text-xl font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
@@ -198,11 +296,8 @@
     </div>
   </div>
 
-  <!-- Toast -->
-  <div
-    id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-lg bg-black border border-[#333333] text-white text-xs font-medium shadow-lg"
-  ></div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#ff6b24] text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     const DESIGNER_EMAIL = 'ashishkur988@gmail.com';
@@ -263,7 +358,6 @@
       window.location.href = 'mailto:' + DESIGNER_EMAIL + '?subject=' + subject + '&body=' + body;
     });
 
-    // Basic image protection
     document.addEventListener('contextmenu', function (e) {
       if (e.target.closest('.protected-wrap')) {
         e.preventDefault();
@@ -271,9 +365,7 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        forceCloseLightbox();
-      }
+      if (e.key === 'Escape') forceCloseLightbox();
       if (e.key === 'PrintScreen') {
         document.querySelectorAll('.protect-target').forEach(el => el.classList.add('blur-protect'));
         setTimeout(() => {
