@@ -81,7 +81,7 @@
         <button type="button" onclick="openModal('aboutModal')" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">About</button>
       </nav>
 
-      <!-- Task 3: ABOUT ME Button -->
+      <!-- ABOUT ME Button -->
       <button
         type="button"
         onclick="openModal('aboutModal')"
@@ -108,7 +108,7 @@
         </h1>
 
         <div class="flex flex-wrap items-center gap-3">
-          <!-- Task 2: ORDER YOUR PROJECT Button -->
+          <!-- ORDER YOUR PROJECT Button -->
           <button
             type="button"
             onclick="openModal('orderModal')"
@@ -193,10 +193,26 @@
             <span class="text-white text-xs sm:text-sm font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
           </div>
         </div>
+
+        <!-- Thumbnail 3 (GitHub Direct Link) -->
+        <div
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
+          onclick="openLightbox('https://raw.githubusercontent.com/iammashish/Ashish-design/main/Why%20You_20261225_145608_0000.png', 'Why You can\'t FOCUS', false)"
+        >
+          <img
+            src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/Why%20You_20261225_145608_0000.png"
+            alt="Why You can't FOCUS"
+            draggable="false"
+            class="protected-img protect-target w-full h-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+            <span class="text-white text-xs sm:text-sm font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Task 1: SERVICES BENTO CARDS (Non-clickable, Arrows Removed) -->
+    <!-- SERVICES BENTO CARDS (Non-clickable, Arrows Removed) -->
     <section id="services" class="py-10 sm:py-14 border-t border-white/10">
       <div class="mb-8">
         <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
@@ -233,7 +249,7 @@
     &copy; <span id="year"></span> Ashish Designs. All rights reserved.
   </footer>
 
-  <!-- Task 2: ORDER YOUR PROJECT MODAL -->
+  <!-- ORDER YOUR PROJECT MODAL -->
   <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'orderModal')">
     <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 relative" onclick="event.stopPropagation()">
       <button type="button" onclick="closeModal('orderModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
@@ -283,7 +299,7 @@
     </div>
   </div>
 
-  <!-- Task 3: ABOUT ME MODAL -->
+  <!-- ABOUT ME MODAL -->
   <div id="aboutModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'aboutModal')">
     <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 sm:p-7 relative" onclick="event.stopPropagation()">
       <button type="button" onclick="closeModal('aboutModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
