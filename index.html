@@ -64,7 +64,7 @@
 </head>
 <body class="bg-[#080605] text-white min-h-screen flex flex-col px-3 sm:px-6 py-4">
 
-  <!-- HERO CARD (Matches Reference) -->
+  <!-- HERO CARD -->
   <div id="home" class="hero-glow max-w-6xl w-full mx-auto rounded-[28px] border border-white/10 p-5 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
 
     <!-- Top Navbar -->
@@ -78,14 +78,17 @@
         <a href="#home" class="px-4 py-1.5 rounded-full bg-white text-black font-semibold">Home</a>
         <a href="#work" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Work</a>
         <a href="#services" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Services</a>
-        <a href="#contact" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Contact</a>
+        <button type="button" onclick="openModal('aboutModal')" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">About</button>
       </nav>
 
-      <!-- Right CTA -->
-      <a href="#contact" class="orange-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wide">
-        Let's Talk
-        <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px]">↗</span>
-      </a>
+      <!-- Task 3: ABOUT ME Button -->
+      <button
+        type="button"
+        onclick="openModal('aboutModal')"
+        class="orange-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wide"
+      >
+        About Me
+      </button>
     </header>
 
     <!-- Hero Content Grid -->
@@ -105,10 +108,16 @@
         </h1>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#contact" class="inline-flex items-center gap-3 bg-white text-black px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-zinc-200 transition">
-            Start a Project
+          <!-- Task 2: ORDER YOUR PROJECT Button -->
+          <button
+            type="button"
+            onclick="openModal('orderModal')"
+            class="inline-flex items-center gap-3 bg-white text-black px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-zinc-200 transition"
+          >
+            Order Your Project
             <span class="w-6 h-6 rounded-full bg-[#ff6b24] text-white flex items-center justify-center">↗</span>
-          </a>
+          </button>
+
           <a href="#work" class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white/20 transition">
             Our Works
             <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center">↓</span>
@@ -187,7 +196,7 @@
       </div>
     </section>
 
-    <!-- SERVICES BENTO CARDS (Matches Reference Bottom Section) -->
+    <!-- Task 1: SERVICES BENTO CARDS (Non-clickable, Arrows Removed) -->
     <section id="services" class="py-10 sm:py-14 border-t border-white/10">
       <div class="mb-8">
         <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
@@ -200,76 +209,20 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold leading-tight">Click-Worthy<br />Concepts</h3>
-            <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-xs">↗</span>
-          </div>
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Click-Worthy<br />Concepts</h3>
           <p class="text-xs text-zinc-600 mt-4">Strong visual hierarchy, bold typography, and instant curiosity for YouTube feeds.</p>
         </div>
 
-        <div class="bg-[#ff6b24] text-white rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold leading-tight">Custom<br />Editing</h3>
-            <span class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs">↗</span>
-          </div>
+        <div class="bg-[#ff6b24] text-white rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Custom<br />Editing</h3>
           <p class="text-xs text-white/90 mt-4">Clean cutouts, lighting, color grading, and sharp contrast tailored to your channel.</p>
         </div>
 
-        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px]">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold leading-tight">Fast<br />Delivery</h3>
-            <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-xs">↗</span>
-          </div>
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Fast<br />Delivery</h3>
           <p class="text-xs text-zinc-600 mt-4">Direct email communication and quick revisions so you never miss an upload.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-16 border-t border-white/10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5">
-          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
-            Contact
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight mb-4">
-            Start Your <span class="text-[#ff6b24]">Order</span>
-          </h2>
-          <p class="text-sm text-zinc-400 mb-6">
-            Send your video title, idea, or reference directly via email.
-          </p>
-          <div class="inline-flex items-center gap-3 bg-white/5 border border-white/15 rounded-full px-4 py-2">
-            <a href="mailto:ashishkur988@gmail.com" class="text-sm font-medium text-white hover:underline">ashishkur988@gmail.com</a>
-            <button type="button" onclick="copyEmail()" class="px-3 py-1 rounded-full bg-[#ff6b24] text-white text-xs font-semibold hover:bg-[#ff7e3d] transition">
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <form id="contactForm" class="lg:col-span-7 bg-[#110d0b] border border-white/10 rounded-2xl p-6 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="name" class="block text-xs text-zinc-400 mb-1.5">Your Name</label>
-              <input id="name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
-            </div>
-            <div>
-              <label for="clientEmail" class="block text-xs text-zinc-400 mb-1.5">Your Email</label>
-              <input id="clientEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
-            </div>
-          </div>
-
-          <div>
-            <label for="message" class="block text-xs text-zinc-400 mb-1.5">Project Details</label>
-            <textarea id="message" rows="4" required placeholder="Describe the thumbnail you need..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24] resize-none"></textarea>
-          </div>
-
-          <button type="submit" class="orange-btn inline-flex items-center gap-3 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wide">
-            Send Email
-            <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center text-[10px]">↗</span>
-          </button>
-        </form>
       </div>
     </section>
 
@@ -279,6 +232,92 @@
   <footer class="max-w-6xl w-full mx-auto border-t border-white/10 py-6 text-center text-xs text-zinc-500">
     &copy; <span id="year"></span> Ashish Designs. All rights reserved.
   </footer>
+
+  <!-- Task 2: ORDER YOUR PROJECT MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'orderModal')">
+    <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeModal('orderModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
+        &times;
+      </button>
+
+      <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+        Order
+      </span>
+      <h2 class="text-2xl font-extrabold uppercase tracking-tight mb-1">
+        Order Your <span class="text-[#ff6b24]">Project</span>
+      </h2>
+      <p class="text-xs text-zinc-400 mb-4">
+        Send your video title, idea, or reference directly via email.
+      </p>
+
+      <div class="inline-flex items-center gap-3 bg-white/5 border border-white/15 rounded-full px-4 py-1.5 mb-5">
+        <a href="mailto:ashishkur988@gmail.com" class="text-xs font-medium text-white hover:underline">ashishkur988@gmail.com</a>
+        <button type="button" onclick="copyEmail()" class="px-2.5 py-0.5 rounded-full bg-[#ff6b24] text-white text-[11px] font-semibold hover:bg-[#ff7e3d] transition">
+          Copy
+        </button>
+      </div>
+
+      <form id="contactForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="name" class="block text-xs text-zinc-400 mb-1">Your Name</label>
+            <input id="name" type="text" required placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+          </div>
+          <div>
+            <label for="clientEmail" class="block text-xs text-zinc-400 mb-1">Your Email</label>
+            <input id="clientEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-xs text-zinc-400 mb-1">Project Details</label>
+          <textarea id="message" rows="3" required placeholder="Describe the thumbnail you need..." class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24] resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="orange-btn w-full inline-flex items-center justify-center gap-3 px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide">
+          Send Email
+          <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center text-[10px]">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task 3: ABOUT ME MODAL -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'aboutModal')">
+    <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeModal('aboutModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
+        &times;
+      </button>
+
+      <div class="flex flex-col items-center text-center">
+        <!-- Photo slot: replace src with your photo file name or URL -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#ff6b24] bg-black flex items-center justify-center mb-4">
+          <img
+            src="about-photo.jpg"
+            alt="Ashish Kumar"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden text-2xl font-bold text-[#ff6b24] items-center justify-center">AK</span>
+        </div>
+
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+          About Me
+        </span>
+
+        <h2 class="text-2xl font-extrabold uppercase tracking-tight mb-4">
+          Ashish <span class="text-[#ff6b24]">Kumar</span>
+        </h2>
+
+        <!-- Exact approved lines -->
+        <p class="text-sm text-zinc-300 leading-relaxed">
+          Hi, I'm Ashish Kumar. I design clean and eye-catching YouTube thumbnails that help videos get more clicks. I focus on clear text, good lighting, and simple layouts that look great on both phone and laptop. I make custom thumbnails based on your video topic and channel style. My goal is to deliver good work on time and make the process easy for you.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox(event)">
@@ -316,6 +355,22 @@
       }).catch(() => {
         showToast('Copy failed. Please copy manually.');
       });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
     }
 
     function openLightbox(src, title, isRotated) {
@@ -365,7 +420,11 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') forceCloseLightbox();
+      if (e.key === 'Escape') {
+        forceCloseLightbox();
+        closeModal('orderModal');
+        closeModal('aboutModal');
+      }
       if (e.key === 'PrintScreen') {
         document.querySelectorAll('.protect-target').forEach(el => el.classList.add('blur-protect'));
         setTimeout(() => {
