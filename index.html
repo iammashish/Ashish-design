@@ -18,9 +18,8 @@
           },
           colors: {
             base: '#000000',
-            surface: '#0a0a0a',
-            borderdark: '#1f1f1f',
-            accent: '#f97316',
+            card: '#000000',
+            accent: '#8b5cf6',
           },
         },
       },
@@ -88,8 +87,8 @@
       font-weight: 800;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.20);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      color: rgba(255, 255, 255, 0.22);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
       user-select: none;
     }
@@ -99,20 +98,17 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-orange-500/30 selection:text-white min-h-screen flex flex-col">
+<body class="antialiased selection:bg-violet-600/40 selection:text-white min-h-screen flex flex-col">
 
   <!-- 1. NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-[#000000]/95 backdrop-blur-md border-b border-[#1f1f1f]">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <a href="#" class="font-display font-bold text-lg tracking-tight text-white">
-        Ashish <span class="text-orange-500">Designs</span>
+        Ashish <span class="text-violet-400">Designs</span>
       </a>
       <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-zinc-400">
         <a href="#work" class="hover:text-white transition-colors">Work</a>
-        <a href="#about" class="hover:text-white transition-colors">About Me</a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-black font-semibold text-xs sm:text-sm transition-colors">
-          Order your project
-        </a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
       </nav>
     </div>
   </header>
@@ -120,69 +116,41 @@
   <main class="flex-1">
     <!-- 2. HERO SECTION -->
     <section class="py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] text-xs font-medium text-orange-400 mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
-          YouTube Thumbnail Designer
-        </div>
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-violet-400 mb-4">
+          Portfolio
+        </p>
         <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.1]">
-          High-CTR Thumbnails That <span class="text-orange-500">Stop the Scroll.</span>
+          Ashish Kumar
         </h1>
-        <p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          Clean, high-contrast YouTube thumbnails designed to grab attention instantly and earn more clicks for your channel.
+        <p class="font-display font-semibold text-xl sm:text-2xl text-zinc-300 mt-2">
+          YouTube Thumbnail Designer
+        </p>
+        <p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
+          Clean, high-contrast YouTube thumbnails designed to grab attention and earn more clicks.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-black font-bold text-sm transition-colors">
-            Order your project
+          <a href="#work" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
+            View Work
           </a>
-          <a href="#work" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0a0a0a] hover:bg-[#141414] border border-[#222222] text-zinc-200 font-semibold text-sm transition-colors">
-            View My Work
+          <a href="#contact" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#000000] hover:bg-[#111111] border border-[#222222] text-zinc-200 font-semibold text-sm transition-colors">
+            Contact via Email
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 3. THREE FEATURE CARDS (DISPLAY-ONLY, NO ARROWS) -->
-    <section class="pb-16 sm:pb-20 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="p-6 rounded-2xl bg-[#0a0a0a] border border-[#1f1f1f]">
-          <p class="text-orange-500 font-display font-bold text-sm mb-2">01 / Visual Hook</p>
-          <h3 class="font-display font-bold text-lg text-white">Scroll-Stopping Contrast</h3>
-          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
-            Bold focal points and clean lighting that stand out on both mobile and desktop feeds.
-          </p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#0a0a0a] border border-[#1f1f1f]">
-          <p class="text-orange-500 font-display font-bold text-sm mb-2">02 / Storytelling</p>
-          <h3 class="font-display font-bold text-lg text-white">Curiosity-Driven Concepts</h3>
-          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
-            Every thumbnail pairs with your title to spark curiosity without cluttering the frame.
-          </p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#0a0a0a] border border-[#1f1f1f]">
-          <p class="text-orange-500 font-display font-bold text-sm mb-2">03 / Delivery</p>
-          <h3 class="font-display font-bold text-lg text-white">Fast & Direct Workflow</h3>
-          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
-            Send your topic directly via email and get high-resolution 1280×720 PNGs ready to upload.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. WORK / GALLERY SECTION -->
+    <!-- 3. WORK / GALLERY SECTION -->
     <section id="work" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
       <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-10">
-          <div>
-            <p class="text-xs font-semibold tracking-widest uppercase text-orange-500 mb-1.5">Portfolio</p>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Selected Thumbnails</h2>
-          </div>
-          <span class="text-xs text-zinc-500">Click any thumbnail to preview full size</span>
+        <div class="mb-10">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">My Thumbnails</h2>
         </div>
 
         <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          <!-- Thumbnail 1: Manipulation -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-orange-500/70 overflow-hidden cursor-pointer group transition-colors"
+          <!-- Thumbnail 1 -->
+          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
+               data-slot="1"
                data-title="Pro Tips to Avoid Manipulation!"
                data-src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
                data-rotated="true">
@@ -196,7 +164,8 @@
           </div>
 
           <!-- Thumbnail 2: A Day Without Humans -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-orange-500/70 overflow-hidden cursor-pointer group transition-colors"
+          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
+               data-slot="2"
                data-title="A Day Without Humans"
                data-src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/A%20Day%20Without%20Humans_20261226_125636_0000.png"
                data-rotated="false">
@@ -208,71 +177,45 @@
               <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
             </div>
           </div>
-
-          <!-- Thumbnail 3: The Fake Nice Exposure -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-orange-500/70 overflow-hidden cursor-pointer group transition-colors"
-               data-title="The Fake Nice Exposure"
-               data-src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/The%20_Fake%20Nice_%20Exposure_20261226_134652_0000.png"
-               data-rotated="false">
-            <img src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/The%20_Fake%20Nice_%20Exposure_20261226_134652_0000.png"
-                 alt="The Fake Nice Exposure"
-                 draggable="false"
-                 class="normal-16x9" />
-            <div class="watermark-overlay">
-              <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. ABOUT ME SECTION -->
-    <section id="about" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs font-semibold tracking-widest uppercase text-orange-500 mb-2">About Me</p>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Ashish Kumar</h2>
-        <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
-          I'm a YouTube thumbnail designer focused on creating clean, high-contrast visuals that help creators stand out in crowded feeds. I combine strong subject separation, sharp lighting, and simple storytelling so viewers click before they scroll past.
-        </p>
-      </div>
-    </section>
-
-    <!-- 6. ORDER / CONTACT SECTION -->
+    <!-- 4. CONTACT SECTION -->
     <section id="contact" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
       <div class="max-w-xl mx-auto">
         <div class="text-center mb-8">
-          <p class="text-xs font-semibold tracking-widest uppercase text-orange-500 mb-2">Get Started</p>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Order your project</h2>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Contact Me</h2>
           <p class="text-sm text-zinc-400 mt-2">
-            Share your video idea below or copy my email directly.
+            Need a thumbnail? Send me your idea directly via email.
           </p>
-          <div class="mt-4 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0a0a0a] border border-[#222222]">
-            <span id="email-display" class="text-sm text-zinc-200 font-medium">ashishk987.work@gmail.com</span>
+          <div class="mt-4 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#000000] border border-[#222222]">
+            <span id="email-display" class="text-sm text-zinc-200 font-medium">ashishkur988@gmail.com</span>
             <button type="button" id="copy-email-btn"
-              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-orange-500 hover:text-black text-xs font-semibold text-white transition-colors">
+              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-violet-600 text-xs font-semibold text-white transition-colors">
               Copy Email
             </button>
           </div>
         </div>
 
-        <form id="contact-form" class="bg-[#0a0a0a] border border-[#1f1f1f] rounded-2xl p-6 sm:p-8 space-y-4">
+        <form id="contact-form" class="bg-[#000000] border border-[#222222] rounded-2xl p-6 sm:p-8 space-y-4">
           <div>
             <label for="clientName" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Name</label>
             <input type="text" id="clientName" required placeholder="Enter your name"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors" />
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
           </div>
           <div>
             <label for="clientEmail" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Email</label>
             <input type="email" id="clientEmail" required placeholder="you@example.com"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors" />
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
           </div>
           <div>
-            <label for="projectMessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Project Details</label>
-            <textarea id="projectMessage" rows="4" required placeholder="Share your video topic, thumbnail idea, or reference link..."
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors resize-none"></textarea>
+            <label for="projectMessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Message / Project Details</label>
+            <textarea id="projectMessage" rows="4" required placeholder="Share your video topic, thumbnail idea, or any reference link..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors resize-none"></textarea>
           </div>
           <button type="submit"
-            class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-black font-bold text-sm transition-colors">
+            class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
             Send Email
           </button>
         </form>
@@ -284,15 +227,13 @@
     <p class="text-xs text-zinc-500">&copy; 2026 Ashish Designs</p>
   </footer>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0a0a0a] border border-[#222222] text-white text-xs font-semibold shadow-xl">
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#000000] border border-[#222222] text-white text-xs font-semibold shadow-xl">
     Copied!
   </div>
 
-  <!-- Full-Size Lightbox Modal -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#000000]/95 flex items-center justify-center p-4 sm:p-8">
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#000000] flex items-center justify-center p-4 sm:p-8">
     <button type="button" id="lightbox-close" aria-label="Close preview"
-      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-orange-500 hover:text-black border border-[#222222] text-white flex items-center justify-center transition-colors">
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-[#222222] text-white flex items-center justify-center transition-colors">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
@@ -311,7 +252,7 @@
   </div>
 
   <script>
-    const DESIGNER_EMAIL = 'ashishk987.work@gmail.com';
+    const DESIGNER_EMAIL = 'ashishkur988@gmail.com';
     document.getElementById('email-display').textContent = DESIGNER_EMAIL;
 
     const toast = document.getElementById('toast');
