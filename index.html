@@ -1,366 +1,452 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashish Designs | YouTube Thumbnail Designer</title>
+  <title>Ashish Designs — Thumbnail Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            base: '#000000',
-            card: '#000000',
-            accent: '#8b5cf6',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      background-color: #000000;
-      color: #f4f4f5;
-      overflow-x: hidden;
+    * {
+      box-sizing: border-box;
     }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translate(-50%, 10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+    html, body {
+      background-color: #080605;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
     }
-    .toast-show {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+    .hero-glow {
+      background:
+        radial-gradient(circle at 75% 45%, rgba(255, 115, 36, 0.78) 0%, rgba(210, 72, 16, 0.45) 32%, rgba(25, 12, 6, 0.92) 72%),
+        linear-gradient(135deg, #160c07 0%, #090706 100%);
     }
+    .orange-btn {
+      background: #ff6b24;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .orange-btn:hover {
+      background: #ff7e3d;
+      transform: translateY(-1px);
+    }
+    /* Rotate sideways portrait image cleanly into upright 16:9 landscape */
     .rotated-16x9 {
       position: absolute;
       top: 50%;
       left: 50%;
       width: 56.25%;
-      height: 177.78%;
-      object-fit: cover;
+      height: 177.7778%;
       transform: translate(-50%, -50%) rotate(-90deg);
-      transition: transform 0.3s ease;
-    }
-    .featured-card:hover .rotated-16x9 {
-      transform: translate(-50%, -50%) rotate(-90deg) scale(1.03);
-    }
-    .normal-16x9 {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    .featured-card:hover .normal-16x9 {
-      transform: scale(1.03);
-    }
-    .protected-media {
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-    .protected-media img {
       pointer-events: none;
+      user-select: none;
       -webkit-user-drag: none;
     }
-    .watermark-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .protected-img {
       pointer-events: none;
-      z-index: 10;
-      overflow: hidden;
-    }
-    .watermark-overlay span {
-      transform: rotate(-22deg);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.22);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
       user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
-    .screenshot-blur {
+    .protected-wrap {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .blur-protect {
       filter: blur(18px);
-      transition: filter 0.15s ease;
+      transition: filter 0.1s ease;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-600/40 selection:text-white min-h-screen flex flex-col">
+<body class="bg-[#080605] text-white min-h-screen flex flex-col px-3 sm:px-6 py-4">
 
-  <!-- 1. NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 bg-[#000000]/95 backdrop-blur-md border-b border-[#1f1f1f]">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="font-display font-bold text-lg tracking-tight text-white">
-        Ashish <span class="text-violet-400">Designs</span>
+  <!-- HERO CARD -->
+  <div id="home" class="hero-glow max-w-6xl w-full mx-auto rounded-[28px] border border-white/10 p-5 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+
+    <!-- Top Navbar -->
+    <header class="flex items-center justify-between gap-4 mb-10 sm:mb-14">
+      <a href="#home" class="text-lg sm:text-xl font-bold tracking-tight text-white">
+        Ashish<span class="text-[#ff6b24]">.</span>
       </a>
-      <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-zinc-400">
-        <a href="#work" class="hover:text-white transition-colors">Work</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="flex-1">
-    <!-- 2. HERO SECTION -->
-    <section class="py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-violet-400 mb-4">
-          Portfolio
-        </p>
-        <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.1]">
-          Ashish Kumar
-        </h1>
-        <p class="font-display font-semibold text-xl sm:text-2xl text-zinc-300 mt-2">
+      <!-- Center Pill Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-black/45 backdrop-blur-md border border-white/10 rounded-full p-1.5 text-xs font-medium">
+        <a href="#home" class="px-4 py-1.5 rounded-full bg-white text-black font-semibold">Home</a>
+        <a href="#work" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Work</a>
+        <a href="#services" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">Services</a>
+        <button type="button" onclick="openModal('aboutModal')" class="px-4 py-1.5 rounded-full text-zinc-300 hover:text-white transition">About</button>
+      </nav>
+
+      <!-- ABOUT ME Button -->
+      <button
+        type="button"
+        onclick="openModal('aboutModal')"
+        class="orange-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wide"
+      >
+        About Me
+      </button>
+    </header>
+
+    <!-- Hero Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+      <!-- Left Big Typography -->
+      <div class="lg:col-span-8">
+        <p class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-300 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
           YouTube Thumbnail Designer
         </p>
-        <p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
-          Clean, high-contrast YouTube thumbnails designed to grab attention and earn more clicks.
-        </p>
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <a href="#work" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
-            View Work
-          </a>
-          <a href="#contact" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#000000] hover:bg-[#111111] border border-[#222222] text-zinc-200 font-semibold text-sm transition-colors">
-            Contact via Email
-          </a>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. WORK / GALLERY SECTION -->
-    <section id="work" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-10">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">My Thumbnails</h2>
-        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold leading-[0.98] tracking-tight uppercase mb-8">
+          We Design<br />
+          Viral<br />
+          <span class="text-white/95">Thumbnails</span>
+        </h1>
 
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          <!-- Thumbnail 1: Manipulation -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
-               data-slot="1"
-               data-title="Pro Tips to Avoid Manipulation!"
-               data-src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
-               data-rotated="true">
-            <img src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
-                 alt="Pro Tips to Avoid Manipulation!"
-                 draggable="false"
-                 class="rotated-16x9" />
-            <div class="watermark-overlay">
-              <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
-            </div>
-          </div>
-
-          <!-- Thumbnail 2: A Day Without Humans -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
-               data-slot="2"
-               data-title="A Day Without Humans"
-               data-src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/A%20Day%20Without%20Humans_20261226_125636_0000.png"
-               data-rotated="false">
-            <img src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/A%20Day%20Without%20Humans_20261226_125636_0000.png"
-                 alt="A Day Without Humans"
-                 draggable="false"
-                 class="normal-16x9" />
-            <div class="watermark-overlay">
-              <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
-            </div>
-          </div>
-
-          <!-- Thumbnail 3: The Fake Nice Exposure -->
-          <div class="featured-card protected-media relative aspect-video rounded-2xl bg-[#000000] border border-[#222222] hover:border-violet-500/60 overflow-hidden cursor-pointer group transition-colors"
-               data-slot="3"
-               data-title="The Fake Nice Exposure"
-               data-src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/The%20_Fake%20Nice_%20Exposure_20261226_134652_0000.png"
-               data-rotated="false">
-            <img src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/The%20_Fake%20Nice_%20Exposure_20261226_134652_0000.png"
-                 alt="The Fake Nice Exposure"
-                 draggable="false"
-                 class="normal-16x9" />
-            <div class="watermark-overlay">
-              <span class="text-sm sm:text-base">ASHISH DESIGNS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. CONTACT SECTION -->
-    <section id="contact" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-[#1f1f1f]">
-      <div class="max-w-xl mx-auto">
-        <div class="text-center mb-8">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Contact Me</h2>
-          <p class="text-sm text-zinc-400 mt-2">
-            Need a thumbnail? Send me your idea directly via email.
-          </p>
-          <div class="mt-4 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#000000] border border-[#222222]">
-            <span id="email-display" class="text-sm text-zinc-200 font-medium">ashishk987.work@gmail.com</span>
-            <button type="button" id="copy-email-btn"
-              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-violet-600 text-xs font-semibold text-white transition-colors">
-              Copy Email
-            </button>
-          </div>
-        </div>
-
-        <form id="contact-form" class="bg-[#000000] border border-[#222222] rounded-2xl p-6 sm:p-8 space-y-4">
-          <div>
-            <label for="clientName" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Name</label>
-            <input type="text" id="clientName" required placeholder="Enter your name"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
-          </div>
-          <div>
-            <label for="clientEmail" class="block text-xs font-medium text-zinc-400 mb-1.5">Your Email</label>
-            <input type="email" id="clientEmail" required placeholder="you@example.com"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors" />
-          </div>
-          <div>
-            <label for="projectMessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Message / Project Details</label>
-            <textarea id="projectMessage" rows="4" required placeholder="Share your video topic, thumbnail idea, or any reference link..."
-              class="w-full px-4 py-2.5 rounded-xl bg-[#000000] border border-[#222222] text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-violet-500 transition-colors resize-none"></textarea>
-          </div>
-          <button type="submit"
-            class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors">
-            Send Email
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- ORDER YOUR PROJECT Button -->
+          <button
+            type="button"
+            onclick="openModal('orderModal')"
+            class="inline-flex items-center gap-3 bg-white text-black px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-zinc-200 transition"
+          >
+            Order Your Project
+            <span class="w-6 h-6 rounded-full bg-[#ff6b24] text-white flex items-center justify-center">↗</span>
           </button>
-        </form>
+
+          <a href="#work" class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide hover:bg-white/20 transition">
+            Our Works
+            <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center">↓</span>
+          </a>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="border-t border-[#1f1f1f] py-8 px-5 text-center bg-[#000000]">
-    <p class="text-xs text-zinc-500">&copy; 2026 Ashish Designs</p>
-  </footer>
+      <!-- Right Floating Contact Card -->
+      <div class="lg:col-span-4">
+        <div class="bg-white/15 backdrop-blur-xl border border-white/25 rounded-2xl p-4 sm:p-5 text-white shadow-xl">
+          <p class="text-[11px] uppercase tracking-widest text-white/80 mb-1">Direct Order</p>
+          <p class="text-sm font-semibold break-all mb-4">ashishk987.work@gmail.com</p>
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="w-full inline-flex items-center justify-between bg-[#ff6b24] hover:bg-[#ff7e3d] text-white text-xs font-bold uppercase tracking-wide px-4 py-2.5 rounded-full transition"
+          >
+            Copy Email
+            <span class="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-[11px]">⧉</span>
+          </button>
+        </div>
+      </div>
 
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#000000] border border-[#222222] text-white text-xs font-semibold shadow-xl">
-    Copied!
+    </div>
   </div>
 
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#000000] flex items-center justify-center p-4 sm:p-8">
-    <button type="button" id="lightbox-close" aria-label="Close preview"
-      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-[#222222] text-white flex items-center justify-center transition-colors">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-    <div class="w-full max-w-5xl">
-      <div class="protected-media relative aspect-video w-full rounded-2xl overflow-hidden bg-[#000000] border border-[#222222] shadow-2xl">
-        <img id="lightbox-img" src="" alt="Thumbnail Preview" draggable="false" class="w-full h-full object-cover" />
-        <div class="watermark-overlay">
-          <span class="text-xl sm:text-3xl">ASHISH DESIGNS</span>
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-6xl w-full mx-auto flex-1">
+
+    <!-- WORK / THUMBNAILS SECTION -->
+    <section id="work" class="py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+            Portfolio
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">
+            My <span class="text-[#ff6b24]">Thumbnails</span>
+          </h2>
         </div>
       </div>
-      <div class="mt-4 px-1">
-        <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-white"></h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Thumbnail 1 (Rotated -90deg upright) -->
+        <div
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
+          onclick="openLightbox('https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg', 'Pro Tips to Avoid Manipulation!', true)"
+        >
+          <img
+            src="https://i.postimg.cc/FKqMqXPb/575880d6-a7e0-4377-b859-b4a34066bda7.jpg"
+            alt="Pro Tips to Avoid Manipulation!"
+            draggable="false"
+            class="rotated-16x9 protect-target"
+          />
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+            <span class="text-white text-xs sm:text-sm font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
+          </div>
+        </div>
+
+        <!-- Thumbnail 2 (GitHub Direct Link) -->
+        <div
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
+          onclick="openLightbox('https://raw.githubusercontent.com/iammashish/Ashish-design/main/Kill%20your_20261225_123528_0000.png', 'Kill your LAZINESS today', false)"
+        >
+          <img
+            src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/Kill%20your_20261225_123528_0000.png"
+            alt="Kill your LAZINESS today"
+            draggable="false"
+            class="protected-img protect-target w-full h-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+            <span class="text-white text-xs sm:text-sm font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
+          </div>
+        </div>
+
+        <!-- Thumbnail 3 (GitHub Direct Link) -->
+        <div
+          class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black cursor-pointer hover:border-[#ff6b24]/70 transition"
+          onclick="openLightbox('https://raw.githubusercontent.com/iammashish/Ashish-design/main/Why%20You_20261225_145608_0000.png', 'Why You can\'t FOCUS', false)"
+        >
+          <img
+            src="https://raw.githubusercontent.com/iammashish/Ashish-design/main/Why%20You_20261225_145608_0000.png"
+            alt="Why You can't FOCUS"
+            draggable="false"
+            class="protected-img protect-target w-full h-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+            <span class="text-white text-xs sm:text-sm font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES BENTO CARDS (Non-clickable, Arrows Removed) -->
+    <section id="services" class="py-10 sm:py-14 border-t border-white/10">
+      <div class="mb-8">
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+          What I Do
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">
+          How I Build <span class="text-[#ff6b24]">High-CTR</span> Designs
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Click-Worthy<br />Concepts</h3>
+          <p class="text-xs text-zinc-600 mt-4">Strong visual hierarchy, bold typography, and instant curiosity for YouTube feeds.</p>
+        </div>
+
+        <div class="bg-[#ff6b24] text-white rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Custom<br />Editing</h3>
+          <p class="text-xs text-white/90 mt-4">Clean cutouts, lighting, color grading, and sharp contrast tailored to your channel.</p>
+        </div>
+
+        <div class="bg-white text-black rounded-2xl p-6 flex flex-col justify-between min-h-[170px] cursor-default">
+          <h3 class="text-lg font-bold leading-tight">Fast<br />Delivery</h3>
+          <p class="text-xs text-zinc-600 mt-4">Direct email communication and quick revisions so you never miss an upload.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl w-full mx-auto border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+    &copy; <span id="year"></span> Ashish Designs. All rights reserved.
+  </footer>
+
+  <!-- ORDER YOUR PROJECT MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'orderModal')">
+    <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeModal('orderModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
+        &times;
+      </button>
+
+      <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+        Order
+      </span>
+      <h2 class="text-2xl font-extrabold uppercase tracking-tight mb-1">
+        Order Your <span class="text-[#ff6b24]">Project</span>
+      </h2>
+      <p class="text-xs text-zinc-400 mb-4">
+        Send your video title, idea, or reference directly via email.
+      </p>
+
+      <div class="inline-flex items-center gap-3 bg-white/5 border border-white/15 rounded-full px-4 py-1.5 mb-5">
+        <a href="mailto:ashishk987.work@gmail.com" class="text-xs font-medium text-white hover:underline">ashishk987.work@gmail.com</a>
+        <button type="button" onclick="copyEmail()" class="px-2.5 py-0.5 rounded-full bg-[#ff6b24] text-white text-[11px] font-semibold hover:bg-[#ff7e3d] transition">
+          Copy
+        </button>
+      </div>
+
+      <form id="contactForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="name" class="block text-xs text-zinc-400 mb-1">Your Name</label>
+            <input id="name" type="text" required placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+          </div>
+          <div>
+            <label for="clientEmail" class="block text-xs text-zinc-400 mb-1">Your Email</label>
+            <input id="clientEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-xs text-zinc-400 mb-1">Project Details</label>
+          <textarea id="message" rows="3" required placeholder="Describe the thumbnail you need..." class="w-full px-3.5 py-2 rounded-xl bg-black border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ff6b24] resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="orange-btn w-full inline-flex items-center justify-center gap-3 px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide">
+          Send Email
+          <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center text-[10px]">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ABOUT ME MODAL -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="backdropClose(event, 'aboutModal')">
+    <div class="w-full max-w-lg bg-[#110d0b] border border-white/15 rounded-2xl p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeModal('aboutModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border border-white/20 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
+        &times;
+      </button>
+
+      <div class="flex flex-col items-center text-center">
+        <!-- Photo slot: replace src with your photo file name or URL -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#ff6b24] bg-black flex items-center justify-center mb-4">
+          <img
+            src="about-photo.jpg"
+            alt="Ashish Kumar"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden text-2xl font-bold text-[#ff6b24] items-center justify-center">AK</span>
+        </div>
+
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400 border border-white/10 rounded-full px-3 py-1 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b24]"></span>
+          About Me
+        </span>
+
+        <h2 class="text-2xl font-extrabold uppercase tracking-tight mb-4">
+          Ashish <span class="text-[#ff6b24]">Kumar</span>
+        </h2>
+
+        <!-- Exact approved lines -->
+        <p class="text-sm text-zinc-300 leading-relaxed">
+          Hi, I'm Ashish Kumar. I design clean and eye-catching YouTube thumbnails that help videos get more clicks. I focus on clear text, good lighting, and simple layouts that look great on both phone and laptop. I make custom thumbnails based on your video topic and channel style. My goal is to deliver good work on time and make the process easy for you.
+        </p>
       </div>
     </div>
   </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button type="button" onclick="forceCloseLightbox()" aria-label="Close" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-black border border-white/25 text-white flex items-center justify-center hover:border-[#ff6b24] transition text-lg">
+      &times;
+    </button>
+    <div class="w-full max-w-4xl" onclick="event.stopPropagation()">
+      <div class="protected-wrap relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+        <img id="lightboxImg" src="" alt="" draggable="false" class="protect-target" />
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+          <span class="text-white text-base sm:text-xl font-bold tracking-[0.25em] -rotate-12 select-none">ASHISH DESIGNS</span>
+        </div>
+      </div>
+      <p id="lightboxTitle" class="mt-4 text-base sm:text-lg font-semibold text-white"></p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#ff6b24] text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     const DESIGNER_EMAIL = 'ashishk987.work@gmail.com';
-    document.getElementById('email-display').textContent = DESIGNER_EMAIL;
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
     function showToast(msg) {
+      const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      toast.classList.add('toast-show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('toast-show');
-      }, 2200);
+      setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    document.getElementById('copy-email-btn').addEventListener('click', () => {
-      const temp = document.createElement('textarea');
-      temp.value = DESIGNER_EMAIL;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied!');
-      } catch (err) {
-        showToast('Copy failed');
-      }
-      document.body.removeChild(temp);
-    });
+    function copyEmail() {
+      navigator.clipboard.writeText(DESIGNER_EMAIL).then(() => {
+        showToast('Email copied: ' + DESIGNER_EMAIL);
+      }).catch(() => {
+        showToast('Copy failed. Please copy manually.');
+      });
+    }
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxClose = document.getElementById('lightbox-close');
-
-    function openLightbox(src, title, isRotated) {
-      lightboxImg.src = src;
-      lightboxTitle.textContent = title;
-      lightboxImg.className = isRotated ? 'rotated-16x9' : 'w-full h-full object-cover';
-      lightbox.classList.remove('hidden');
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightboxImg.src = '';
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.featured-card').forEach(card => {
-      card.addEventListener('click', () => {
-        openLightbox(card.dataset.src, card.dataset.title, card.dataset.rotated === 'true');
-      });
+    function backdropClose(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function openLightbox(src, title, isRotated) {
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = title;
+      img.className = isRotated
+        ? 'rotated-16x9 protect-target'
+        : 'protected-img protect-target w-full h-full object-cover';
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightboxImg').src = '';
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox') {
+        forceCloseLightbox();
+      }
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const clientEmail = document.getElementById('clientEmail').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent('Thumbnail Order / Inquiry from ' + name);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + clientEmail + '\n\n' +
+        'Project Details:\n' + message
+      );
+
+      window.location.href = 'mailto:' + DESIGNER_EMAIL + '?subject=' + subject + '&body=' + body;
     });
 
-    [document.getElementById('gallery-grid'), lightbox].forEach(el => {
-      if (!el) return;
-      el.addEventListener('contextmenu', (e) => {
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target.closest('.protected-wrap')) {
         e.preventDefault();
-        showToast('Image downloading is disabled');
-      });
-    });
-
-    document.addEventListener('keyup', (e) => {
-      if (e.key === 'PrintScreen') {
-        document.getElementById('gallery-grid').classList.add('screenshot-blur');
-        lightboxImg.classList.add('screenshot-blur');
-        showToast('Screenshots are discouraged');
-        setTimeout(() => {
-          document.getElementById('gallery-grid').classList.remove('screenshot-blur');
-          lightboxImg.classList.remove('screenshot-blur');
-        }, 1200);
       }
     });
 
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
-    });
-
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const email = document.getElementById('clientEmail').value.trim();
-      const message = document.getElementById('projectMessage').value.trim();
-      const subject = `Thumbnail Inquiry from ${name}`;
-      const body = `Hi Ashish,\n\nName: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`;
-      window.location.href = `mailto:${DESIGNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showToast('Opening your email app...');
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        forceCloseLightbox();
+        closeModal('orderModal');
+        closeModal('aboutModal');
+      }
+      if (e.key === 'PrintScreen') {
+        document.querySelectorAll('.protect-target').forEach(el => el.classList.add('blur-protect'));
+        setTimeout(() => {
+          document.querySelectorAll('.protect-target').forEach(el => el.classList.remove('blur-protect'));
+        }, 1200);
+      }
     });
   </script>
 </body>
